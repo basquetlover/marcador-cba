@@ -1,50 +1,32 @@
 
 import "./App.css";
 
-import { Route, Routes } from "react-router";
+import { Outlet, Route, Routes } from "react-router";
 
 import Control from "./pages/Control";
-
-import MarcadorProvider from "./marcador/MarcadorProvider";
 import Diagnostico from "./pages/Diagnostico";
+import MarcadorProvider from "./marcador/MarcadorProvider";
 
-
-/* ============================================
-   MARCADOR CBA
-   Aplicación principal
-   ============================================ */
-
-
-// 1. COMPONENTE PRINCIPAL
-
-export default function App() {
-
-    // 2. ÚNICO RETURN
-
+function ControlConProveedor() {
     return (
         <MarcadorProvider>
-
-            <Routes>
-
-                {/* PANEL PRINCIPAL */}
-                <Route
-                    path="/"
-                    element={<Control />}
-                />
-
-                {/* PANEL DE CONTROL */}
-                <Route
-                    path="/control"
-                    element={<Control />}
-                />
-
-                <Route
-                    path="/diagnostico"
-                    element={<Diagnostico />}
-                />
-
-            </Routes>
-
+            <Outlet />
         </MarcadorProvider>
+    );
+}
+
+export default function App() {
+    return (
+        <Routes>
+            <Route element={<ControlConProveedor />}>
+                <Route path="/" element={<Control />} />
+                <Route path="/control" element={<Control />} />
+            </Route>
+
+            <Route
+                path="/diagnostico"
+                element={<Diagnostico />}
+            />
+        </Routes>
     );
 }
