@@ -1,177 +1,391 @@
 import "./App.css";
 
 import {
-    useContext,
-    useState,
-} from "react";
-
-import {
-    Outlet,
     Route,
     Routes,
 } from "react-router";
 
-import Control from "./pages/Control";
+/* ============================================
+   LAYOUTS
+   ============================================ */
+
+import LayoutPublico from "./layouts/LayoutPublico";
+
+import LayoutAdmin from "./layouts/LayoutAdmin";
+
+import LayoutControl from "./layouts/LayoutControl";
+
+import LayoutProyeccion from "./layouts/LayoutProyeccion";
+
+/* ============================================
+   PÁGINAS PRINCIPALES
+   ============================================ */
+
+import Inicio from "./pages/Inicio";
+
+import NoEncontrado from "./pages/NoEncontrado";
 
 import Diagnostico from "./pages/Diagnostico";
 
-import Bocina from "./components/Bocina";
-
-import MarcadorProvider, {
-    MarcadorContext,
-} from "./marcador/MarcadorProvider";
-
-import {
-    ID_RELOJ_PRINCIPAL,
-} from "./marcador/datosIniciales";
-
 /* ============================================
-   MARCADOR CBA
-
-   Panel temporal de pruebas de bocina.
+   ADMINISTRACIÓN
    ============================================ */
 
-function PanelBocina() {
-    const marcador = useContext(
-        MarcadorContext,
-    );
-
-    const [abierto, setAbierto] =
-        useState(false);
-
-    const reloj =
-        marcador?.datos.relojes[
-            ID_RELOJ_PRINCIPAL
-        ];
-
-    const tiempo =
-        reloj?.texto ?? "--:--";
-
-    const habilitarAutomatico =
-        marcador?.modoReloj === "simulacion";
-
-    return (
-        <div className="pointer-events-none fixed inset-0 z-[9999]">
-            {/* PANEL DE CONTROL */}
-
-            <div
-                className={`pointer-events-auto absolute bottom-20 right-4 max-h-[85dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl border border-white/10 bg-brand-blue-dark text-white shadow-2xl ${
-                    abierto ? "block" : "hidden"
-                }`}
-            >
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-brand-blue-dark px-5 py-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-white/60">
-                        Pruebas de audio
-                    </span>
-
-                    <button
-                        type="button"
-                        onClick={() =>
-                            setAbierto(false)
-                        }
-                        aria-label="Cerrar panel de bocina"
-                        className="cursor-pointer rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            className="h-5 w-5"
-                        >
-                            <path d="m6 6 12 12" />
-
-                            <path d="M18 6 6 18" />
-                        </svg>
-                    </button>
-                </div>
-
-                <Bocina
-                    tiempo={tiempo}
-                    habilitarAutomatico={
-                        habilitarAutomatico
-                    }
-                />
-            </div>
-
-            {/* BOTÓN FLOTANTE */}
-
-            <button
-                type="button"
-                aria-label="Abrir panel de bocina"
-                aria-expanded={abierto}
-                onClick={() => {
-                    setAbierto(
-                        (anterior) => !anterior,
-                    );
-                }}
-                className="pointer-events-auto absolute bottom-4 right-4 flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-3 font-bold text-brand-blue-deep shadow-lg transition-colors hover:brightness-110"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-5 w-5"
-                >
-                    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-
-                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-
-                    <path d="M19 5a10 10 0 0 1 0 14" />
-                </svg>
-
-                Bocina
-            </button>
-        </div>
-    );
-}
+import InicioAdmin from "./pages/admin/InicioAdmin";
 
 /* ============================================
-   PROVEEDOR DEL MARCADOR
+   CONTROL
    ============================================ */
 
-function ControlConProveedor() {
-    return (
-        <MarcadorProvider>
-            <Outlet />
-
-            <PanelBocina />
-        </MarcadorProvider>
-    );
-}
+import AccesoControl from "./pages/control/AccesoControl";
 
 /* ============================================
-   RUTAS
+   PROYECCIÓN
+   ============================================ */
+
+import InicioProyeccion from "./pages/proyeccion/InicioProyeccion";
+
+/* ============================================
+   COMPONENTES COMUNES
+   ============================================ */
+
+import PaginaPendiente from "./components/comunes/PaginaPendiente";
+
+/* ============================================
+   MARCADOR CBA - RUTAS PRINCIPALES
    ============================================ */
 
 export default function App() {
     return (
         <Routes>
+            {/* =================================
+                ÁREA PÚBLICA
+                ================================= */}
+
             <Route
-                element={
-                    <ControlConProveedor />
-                }
+                element={<LayoutPublico />}
             >
                 <Route
                     path="/"
-                    element={<Control />}
+                    element={<Inicio />}
                 />
 
                 <Route
-                    path="/control"
-                    element={<Control />}
+                    path="/nuevo"
+                    element={
+                        <PaginaPendiente
+                            titulo="Nuevo marcador"
+                            descripcion="Configuración de partidos individuales, equipos, reglamentos y diseño."
+                        />
+                    }
+                />
+
+                <Route
+                    path="/torneos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Torneos"
+                            descripcion="Selecciona un torneo disponible y consulta sus pistas y partidos."
+                        />
+                    }
+                />
+
+                <Route
+                    path="/recuperar"
+                    element={
+                        <PaginaPendiente
+                            titulo="Recuperar sesión"
+                            descripcion="Recupera partidos guardados localmente o sincronizados con el servidor."
+                        />
+                    }
+                />
+
+                <Route
+                    path="/proyeccion"
+                    element={
+                        <PaginaPendiente
+                            titulo="Seleccionar proyección"
+                            descripcion="Selecciona o vincula un terminal de proyección."
+                        />
+                    }
+                />
+
+                <Route
+                    path="/admin/login"
+                    element={
+                        <PaginaPendiente
+                            titulo="Acceso administrativo"
+                            descripcion="El acceso administrativo se habilitará al implementar el sistema de autenticación."
+                        />
+                    }
                 />
             </Route>
 
+            {/* =================================
+                ÁREA DE CONTROL
+                ================================= */}
+
+            <Route
+                path="/control"
+                element={<LayoutControl />}
+            >
+                <Route
+                    index
+                    element={
+                        <AccesoControl />
+                    }
+                />
+
+                <Route
+                    path="partido/:partidoId"
+                    element={
+                        <PaginaPendiente
+                            titulo="Control de partido"
+                            descripcion="Control de puntos, faltas, tiempos muertos y reloj del partido. Pendiente de autenticación y motor del marcador."
+                            volver="/control"
+                            textoVolver="Volver al acceso"
+                        />
+                    }
+                />
+
+                <Route
+                    path="solicitud/:solicitudId"
+                    element={
+                        <PaginaPendiente
+                            titulo="Solicitud de acceso"
+                            descripcion="Consulta el estado de tu solicitud de autorización."
+                            volver="/control"
+                            textoVolver="Volver al acceso"
+                        />
+                    }
+                />
+            </Route>
+
+            {/* =================================
+                TERMINAL DE PROYECCIÓN
+                ================================= */}
+
+            <Route
+                path="/proyeccion"
+                element={<LayoutProyeccion />}
+            >
+                <Route
+                    path=":dispositivoId"
+                    element={
+                        <InicioProyeccion />
+                    }
+                />
+            </Route>
+
+            {/* =================================
+                ADMINISTRACIÓN
+
+                En esta fase únicamente se
+                muestran interfaces estáticas.
+
+                El guard administrativo se
+                incorporará con la autenticación,
+                antes de habilitar datos reales.
+                ================================= */}
+
+            <Route
+                path="/admin"
+                element={<LayoutAdmin />}
+            >
+                <Route
+                    index
+                    element={<InicioAdmin />}
+                />
+
+                <Route
+                    path="directo"
+                    element={
+                        <PaginaPendiente
+                            titulo="Centro de operaciones"
+                            descripcion="Mapa de pistas, reloj general, resultados en directo, controladores y solicitudes."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="torneos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Gestión de torneos"
+                            descripcion="Creación, edición y configuración de torneos de baloncesto."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="torneos/nuevo"
+                    element={
+                        <PaginaPendiente
+                            titulo="Nuevo torneo"
+                            descripcion="Configura un torneo, sus pistas, equipos y reglamento."
+                            volver="/admin/torneos"
+                        />
+                    }
+                />
+
+                <Route
+                    path="torneos/:torneoId"
+                    element={
+                        <PaginaPendiente
+                            titulo="Configuración del torneo"
+                            descripcion="Gestiona horarios, pistas, partidos, reglamentos, accesos y proyección."
+                            volver="/admin/torneos"
+                        />
+                    }
+                />
+
+                <Route
+                    path="partidos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Gestión de partidos"
+                            descripcion="Programación de encuentros, resultados, pistas y horarios."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="partidos/:partidoId"
+                    element={
+                        <PaginaPendiente
+                            titulo="Detalles del partido"
+                            descripcion="Información del encuentro, designaciones, resultado y accesos."
+                            volver="/admin/partidos"
+                        />
+                    }
+                />
+
+                <Route
+                    path="designaciones"
+                    element={
+                        <PaginaPendiente
+                            titulo="Designaciones"
+                            descripcion="Asignación de árbitros y voluntarios con diferentes funciones."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="accesos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Accesos y dispositivos"
+                            descripcion="Solicitudes, autorizaciones, códigos de vinculación, pausas y transferencias de control."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="proyecciones"
+                    element={
+                        <PaginaPendiente
+                            titulo="Gestión de proyecciones"
+                            descripcion="Control remoto de terminales, contenidos, diseños, bocina y audio."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="disenos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Diseños"
+                            descripcion="Biblioteca de plantillas individuales y multipista."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="disenos/:disenoId"
+                    element={
+                        <PaginaPendiente
+                            titulo="Editor de diseños"
+                            descripcion="Editor visual de capas, propiedades y elementos del marcador."
+                            volver="/admin/disenos"
+                        />
+                    }
+                />
+
+                <Route
+                    path="reglamentos"
+                    element={
+                        <PaginaPendiente
+                            titulo="Reglamentos"
+                            descripcion="Configuraciones de tiempo, períodos, puntuaciones, faltas y tiempos muertos."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="multimedia"
+                    element={
+                        <PaginaPendiente
+                            titulo="Multimedia y sonidos"
+                            descripcion="Biblioteca de imágenes, vídeos, publicidad y sonidos de bocina."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="historial"
+                    element={
+                        <PaginaPendiente
+                            titulo="Historial"
+                            descripcion="Partidos finalizados, resultados y registro de operaciones."
+                            volver="/admin"
+                        />
+                    }
+                />
+
+                <Route
+                    path="configuracion"
+                    element={
+                        <PaginaPendiente
+                            titulo="Configuración"
+                            descripcion="Preferencias, seguridad, sincronización y configuración general del marcador."
+                            volver="/admin"
+                        />
+                    }
+                />
+            </Route>
+
+            {/* =================================
+                DIAGNÓSTICO MONDO
+
+                Completamente independiente.
+                Sin proveedores del nuevo marcador.
+                ================================= */}
+
             <Route
                 path="/diagnostico"
-                element={<Diagnostico />}
+                element={
+                    <div className="min-h-dvh bg-brand-cyan">
+                        <Diagnostico />
+                    </div>
+                }
+            />
+
+            {/* =================================
+                ERROR 404
+                ================================= */}
+
+            <Route
+                path="*"
+                element={<NoEncontrado />}
             />
         </Routes>
     );

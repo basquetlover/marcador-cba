@@ -1,16 +1,36 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router";
+import {
+    StrictMode,
+} from "react";
+
+import {
+    createRoot,
+} from "react-dom/client";
+
+import {
+    BrowserRouter,
+} from "react-router";
+
 import "./index.css";
+
 import App from "./App";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <div className="bg-brand-cyan">
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </div>
-    
-  </StrictMode>,
+/* ============================================
+   MARCADOR CBA - PUNTO DE ENTRADA
+   ============================================ */
+
+const root =
+    document.getElementById("root");
+
+if (!root) {
+    throw new Error(
+        "No se ha encontrado el contenedor principal de Marcador CBA.",
+    );
+}
+
+createRoot(root).render(
+    <StrictMode>
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    </StrictMode>,
 );

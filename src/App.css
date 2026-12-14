@@ -1,0 +1,229 @@
+/* ============================================
+   MARCADOR CBA
+
+   Sistema de diseño común.
+   ============================================ */
+
+.cba-app {
+    min-height: 100dvh;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+.cba-app :focus-visible {
+    outline: 3px solid #0b87ca;
+
+    outline-offset: 3px;
+}
+
+.cba-app button,
+.cba-app a,
+.cba-app input,
+.cba-app select,
+.cba-app textarea {
+    transition-property:
+        background-color,
+        border-color,
+        color,
+        box-shadow,
+        opacity;
+
+    transition-duration: 150ms;
+}
+
+.cba-app button:not(:disabled) {
+    cursor: pointer;
+}
+
+.cba-app button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+}
+
+/* ============================================
+   FORMULARIOS
+   ============================================ */
+
+.cba-app .cba-label {
+    display: block;
+
+    color: #032a55;
+
+    font-size: 0.875rem;
+
+    font-weight: 700;
+}
+
+.cba-app .cba-input {
+    display: block;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 0.75rem 1rem;
+
+    border: 1px solid #d5dee7;
+
+    border-radius: 0.75rem;
+
+    background-color: #ffffff;
+
+    color: #032a55;
+
+    font-size: 0.9375rem;
+}
+
+.cba-app .cba-input::placeholder {
+    color: #94a3b8;
+}
+
+.cba-app .cba-input:focus {
+    border-color: #0b87ca;
+
+    outline: none;
+
+    box-shadow: 0 0 0 3px rgb(11 135 202 / 12%);
+}
+
+.cba-app .cba-input:disabled {
+    cursor: not-allowed;
+
+    background-color: #f8fafc;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+.cba-app .cba-btn-primary,
+.cba-app .cba-btn-secondary,
+.cba-app .cba-btn-yellow,
+.cba-app .cba-btn-danger {
+    display: inline-flex;
+
+    min-height: 46px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.625rem;
+
+    padding: 0.75rem 1.25rem;
+
+    border-radius: 0.75rem;
+
+    font-size: 0.875rem;
+
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.cba-app .cba-btn-primary {
+    border: 1px solid #032a55;
+
+    background-color: #032a55;
+
+    color: #ffffff;
+}
+
+.cba-app .cba-btn-primary:hover:not(:disabled) {
+    border-color: #0b87ca;
+
+    background-color: #0b87ca;
+}
+
+.cba-app .cba-btn-secondary {
+    border: 1px solid #d5dee7;
+
+    background-color: #ffffff;
+
+    color: #032a55;
+}
+
+.cba-app .cba-btn-secondary:hover:not(:disabled) {
+    border-color: #0b87ca;
+
+    background-color: #f1f8fc;
+}
+
+.cba-app .cba-btn-yellow {
+    border: 1px solid #ffc801;
+
+    background-color: #ffc801;
+
+    color: #032a55;
+}
+
+.cba-app .cba-btn-yellow:hover:not(:disabled) {
+    background-color: #ffda38;
+}
+
+.cba-app .cba-btn-danger {
+    border: 1px solid #dc2626;
+
+    background-color: #dc2626;
+
+    color: #ffffff;
+}
+
+.cba-app .cba-btn-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+}
+
+/* ============================================
+   SUPERFICIES
+   ============================================ */
+
+.cba-app .cba-card {
+    border: 1px solid #e2e8f0;
+
+    border-radius: 1rem;
+
+    background-color: #ffffff;
+
+    padding: 1.25rem;
+}
+
+/* ============================================
+   MARCADOR
+   ============================================ */
+
+.cba-app .cba-numero,
+.cba-proyeccion .cba-numero {
+    font-family:
+        "Bebas Neue",
+        sans-serif;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1;
+}
+
+.cba-proyeccion {
+    user-select: none;
+
+    -webkit-user-select: none;
+}
+
+/* ============================================
+   MOVIMIENTO REDUCIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .cba-app *,
+    .cba-proyeccion * {
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}
